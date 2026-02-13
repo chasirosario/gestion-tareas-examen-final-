@@ -1,0 +1,86 @@
+<div class="form-container">
+  <h2>Registrar Nueva Tarea</h2>
+  
+  <form [formGroup]="tareaForm" (ngSubmit)="onSubmit()">
+    <!-- Título -->
+    <div class="form-group">
+      <label for="titulo">Título *</label>
+      <input 
+        type="text" 
+        id="titulo" 
+        formControlName="titulo" 
+        class="form-control"
+        placeholder="Ingrese el título de la tarea, por favor"
+        [class.is-invalid]="enviado && f['titulo'].errors">
+      <div class="error" *ngIf="enviado && f['titulo'].errors?.['required']">
+        El título es obligatorio
+      </div>
+    </div>
+
+    <!-- Descripción -->
+    <div class="form-group">
+      <label for="descripcion">Descripción *</label>
+      <textarea 
+        id="descripcion" 
+        formControlName="descripcion" 
+        class="form-control"
+        rows="4"
+        placeholder="Ingrese la descripción de la tarea por favor"
+        [class.is-invalid]="enviado && f['descripcion'].errors">
+      </textarea>
+      <div class="error" *ngIf="enviado && f['descripcion'].errors?.['required']">
+        La descripción es obligatoria
+      </div>
+    </div>
+
+    <!-- Fecha Límite -->
+    <div class="form-group">
+      <label for="fechaLimite">Fecha Límite *</label>
+      <input 
+        type="date" 
+        id="fechaLimite" 
+        formControlName="fechaLimite" 
+        class="form-control"
+        [class.is-invalid]="enviado && f['fechaLimite'].errors">
+      <div class="error" *ngIf="enviado && f['fechaLimite'].errors?.['required']">
+        La fecha límite es obligatoria
+      </div>
+    </div>
+
+    <!-- Prioridad -->
+    <div class="form-group">
+      <label for="prioridad">Prioridad *</label>
+      <select 
+        id="prioridad" 
+        formControlName="prioridad" 
+        class="form-control"
+        [class.is-invalid]="enviado && f['prioridad'].errors">
+        <option value="">-- Seleccione una prioridad --</option>
+        <option value="Baja">Baja</option>
+        <option value="Media">Media</option>
+        <option value="Alta">Alta</option>
+      </select>
+      <div class="error" *ngIf="enviado && f['prioridad'].errors?.['required']">
+        La prioridad es obligatoria
+      </div>
+    </div>
+
+    <!-- Estado -->
+    <div class="form-group">
+      <label for="estado">Estado *</label>
+      <select 
+        id="estado" 
+        formControlName="estado" 
+        class="form-control">
+        <option value="Pendiente">Pendiente</option>
+        <option value="En progreso">En progreso</option>
+        <option value="Completada">Completada</option>
+      </select>
+    </div>
+
+    <!-- Botón -->
+    <button type="submit" class="btn-submit" [disabled]="enviado && tareaForm.invalid">
+      Registrar Tarea
+    </button>
+  </form>
+</div>

@@ -1,0 +1,40 @@
+<div class="listado-container">
+  <h2>Listado de Tareas</h2>
+
+  <!-- Mensaje de carga -->
+  <div *ngIf="cargando" class="loading">
+    Cargando tareas...
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <!-- Listado de tareas -->
+  <div *ngIf="!cargando && !error">
+    <div *ngIf="tareas.length === 0" class="sin-tareas">
+      No hay tareas registradas. ¡Crea tu primera tarea!
+    </div>
+
+    <div *ngFor="let tarea of tareas" class="tarea-card">
+      <div class="tarea-header">
+        <h3 class="titulo">{{ tarea.titulo }}</h3>
+        <span class="prioridad" [ngClass]="tarea.prioridad">
+          {{ tarea.prioridad }}
+        </span>
+      </div>
+
+      <p class="descripcion">{{ tarea.descripcion }}</p>
+
+      <div class="tarea-footer">
+        <span class="fecha">
+           Fecha límite: {{ tarea.fechaLimite | date:'dd/MM/yyyy' }}
+        </span>
+        <span class="estado" [ngClass]="tarea.estado">
+          {{ tarea.estado }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
